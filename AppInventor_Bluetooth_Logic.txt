@@ -1,0 +1,25 @@
+MIT App Inventor - Bluetooth Control Logic
+==========================================
+Textual reference for visual programming blocks; not an importable .aia project.
+
+1. ListPicker1.BeforePicking:
+   set ListPicker1.Elements to BluetoothClient1.AddressesAndNames
+
+2. ListPicker1.AfterPicking:
+   if BluetoothClient1.IsConnected:
+       call BluetoothClient1.CloseConnection
+   call BluetoothClient1.Connect address ListPicker1.Selection
+   if BluetoothClient1.IsConnected:
+       set Label1.Text to "Bağlı"
+       set Label1.TextColor to green
+   else:
+       set Label1.Text to "Bağlantı Başarısız"
+       set Label1.TextColor to red
+
+3. Button1.Click (KAPAĞI AÇ):
+   if BluetoothClient1.IsConnected:
+       call BluetoothClient1.SendText text = "A"
+
+4. Button2.Click (KAPAĞI KAPA):
+   if BluetoothClient1.IsConnected:
+       call BluetoothClient1.SendText text = "K"
